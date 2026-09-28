@@ -44,6 +44,8 @@ header img {
     background-repeat: no-repeat;
     background-size: cover;
     background-position: center;
+    width: 100%;
+    min-height: 19rem; 
 
     padding: 3rem;
     color: white;
@@ -128,18 +130,22 @@ td {
     border: 1px solid #9f9fff;
 }
 
+.divisao {
+    display: flexbox;
+}
+
 /* Contato */
 
 .divisaoformulario {
     border: 0.4rem solid #9f9fff;      
     border-radius: 1rem;         
-    margin-left: 1.4rem;              
-    max-width: 30rem;          
+    margin-left: 1.5rem;              
+    max-width: 33rem;          
     background-color: #ffffff;   
 }
 
 .formulario {
-    padding: 1.5rem;
+    padding: 3rem;
 }
 
 .formulario label, .form-group label, .label-block {
@@ -163,4 +169,8 @@ td {
     border-radius: 1rem;
     padding: 0.8rem 2rem;
     cursor: pointer;
+}
+
+textarea {
+  resize: none;
 }
