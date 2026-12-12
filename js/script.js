@@ -83,6 +83,10 @@ const produtos = [
 const CHAVE_CARRINHO = "carrinhoBigodinhos";
 let temporizadorAviso;
 
+const dentroDePages = /\/pages\/[^\/]*$/.test(window.location.pathname);
+const raiz = dentroDePages ? "../" : "";
+const pasta = dentroDePages ? "" : "pages/";
+
 function formatarPreco(valor) {
   return "R$ " + valor.toFixed(2).replace(".", ",");
 }
@@ -220,13 +224,13 @@ function calcularTotal() {
 function criarCard(p) {
   return `
     <div class="card-produto">
-      <a href="produto.html?id=${p.id}">
-        <img src="${p.imagem}" alt="${p.nome}">
+      <a href="${pasta}produto.html?id=${p.id}">
+        <img src="${raiz}${p.imagem}" alt="${p.nome}">
       </a>
       <span class="etiqueta">${categorias[p.categoria]}</span>
-      <h3><a href="produto.html?id=${p.id}">${p.nome}</a></h3>
+      <h3><a href="${pasta}produto.html?id=${p.id}">${p.nome}</a></h3>
       <p class="preco">${formatarPreco(p.preco)}</p>
-      <a class="botao botao-pequeno botao-contorno" href="produto.html?id=${p.id}">Ver detalhes</a>
+      <a class="botao botao-pequeno botao-contorno" href="${pasta}produto.html?id=${p.id}">Ver detalhes</a>
       <button class="botao botao-pequeno" onclick="adicionarAoCarrinho(${p.id}, 1)">Adicionar ao carrinho</button>
     </div>
   `;
@@ -285,7 +289,7 @@ function mostrarProduto() {
     area.innerHTML = `
       <div class="vazio">
         <p>Produto não encontrado.</p>
-        <a class="botao" href="produtos.html">Ver todos os produtos</a>
+        <a class="botao" href="${pasta}produtos.html">Ver todos os produtos</a>
       </div>
     `;
     return;
@@ -295,7 +299,7 @@ function mostrarProduto() {
 
   area.innerHTML = `
     <div class="produto-detalhe">
-      <img src="${p.imagem}" alt="${p.nome}">
+      <img src="${raiz}${p.imagem}" alt="${p.nome}">
       <div class="produto-info">
         <span class="etiqueta">${categorias[p.categoria]}</span>
         <h2>${p.nome}</h2>
@@ -306,7 +310,7 @@ function mostrarProduto() {
           <input type="number" id="qtd" value="1" min="1" max="99">
         </div>
         <button class="botao" onclick="adicionarDaPaginaDoProduto(${p.id})">Adicionar ao carrinho</button>
-        <a class="botao botao-contorno" href="carrinho.html">Ir para o carrinho</a>
+        <a class="botao botao-contorno" href="${pasta}carrinho.html">Ir para o carrinho</a>
       </div>
     </div>
   `;
@@ -338,7 +342,7 @@ function mostrarCarrinho() {
     lista.innerHTML = `
       <div class="vazio">
         <p>Seu carrinho está vazio.</p>
-        <a class="botao" href="produtos.html">Ver produtos</a>
+        <a class="botao" href="${pasta}produtos.html">Ver produtos</a>
       </div>
     `;
     resumo.classList.add("escondido");
@@ -358,7 +362,7 @@ function mostrarCarrinho() {
 
       html += `
         <div class="item-carrinho">
-          <a href="produto.html?id=${p.id}"><img src="${p.imagem}" alt="${p.nome}"></a>
+          <a href="${pasta}produto.html?id=${p.id}"><img src="${raiz}${p.imagem}" alt="${p.nome}"></a>
           <div class="item-info">
             <h3>${p.nome}</h3>
             <p>Preço: ${formatarPreco(p.preco)}</p>
@@ -423,7 +427,7 @@ function finalizarCompra(evento) {
     <p>Pagamento: <span id="conf-pagamento"></span></p>
     <p>Entrega em: <span id="conf-endereco"></span></p>
     <p class="nota">Isto foi apenas uma simulação: nenhum pagamento foi feito.</p>
-    <a class="botao" href="produtos.html">Continuar comprando</a>
+    <a class="botao" href="${pasta}produtos.html">Continuar comprando</a>
   `;
 
   document.getElementById("conf-nome").textContent = nome;
