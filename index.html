@@ -20,13 +20,16 @@
                         <a href="index.html">Início</a>
                     </li>
                     <li>
-                        <a href="servicos.html">Serviços</a>
+                        <a href="pages/servicos.html">Serviços</a>
                     </li>
                     <li>
-                        <a href="produtos.html">Produtos</a>
+                        <a href="pages/produtos.html">Produtos</a>
                     </li>
                     <li>
-                        <a href="contato.html">Contato</a>
+                        <a href="pages/contato.html">Contato</a>
+                    </li>
+                    <li>
+                        <a href="pages/carrinho.html">Carrinho (<span id="contador">0</span>)</a>
                     </li>
                 </ul>
             </nav>
@@ -38,6 +41,7 @@
         <div class="banner">
             <h2>BEM-VINDO</h2>
             <p>Rações, banho, tosa e cuidado veterinário em um só lugar, com quem entende de pet!</p>
+            <a href="pages/produtos.html" class="botao botao-banner">Ir para a loja</a>
         </div>
 
         <section class="categorias">
@@ -62,7 +66,14 @@
             </div>
         </section>
 
-        <br> <br> <br>
+        <section class="loja">
+            <h2>DESTAQUES DA LOJA</h2>
+            <div id="destaques" class="grade-produtos"></div>
+            <br>
+            <a href="pages/produtos.html" class="botao">Ver todos os produtos</a>
+        </section>
+
+        <br> <br>
 
         <section class="produtos">
             <div class="div-loja">
@@ -108,6 +119,7 @@
             </article>
         </section>
     </main>
+    <script src="js/script.js"></script>
 </body>
 
 <br> <br>

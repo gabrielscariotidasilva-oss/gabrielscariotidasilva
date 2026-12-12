@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="shortcut icon" href="img/favicon.ico" type="image/x-icon">
+    <link rel="stylesheet" href="css/styles.css">
+    <title>Produtos - Bigodinhos</title>
+</head>
+
+<body>
+
+    <header>
+        <div class="navegacao">
+            <a href="index.html"><img src="img/favicon.ico" alt="Bigodinhos" width="100"></a>
+            <nav>
+                <ul class="links-nav">
+                    <li>
+                        <a href="index.html">Início</a>
+                    </li>
+                    <li>
+                        <a href="pages/servicos.html">Serviços</a>
+                    </li>
+                    <li>
+                        <a href="pages/produtos.html">Produtos</a>
+                    </li>
+                    <li>
+                        <a href="pages/contato.html">Contato</a>
+                    </li>
+                    <li>
+                        <a href="pages/carrinho.html">Carrinho (<span id="contador">0</span>)</a>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <div class="banner">
+        <h2>PRODUTOS</h2>
+        <p>
+            Encontre <b>tudo</b> o que seu pet precisa para ter
+            mais conforto, diversão e qualidade de vida.
+        </p>
+    </div>
+
+    <br>
+
+    <p class="introducao">CONHEÇA NOSSOS PRODUTOS</p>
+
+    <section class="loja">
+        <!-- botões de filtro por categoria -->
+        <div class="filtros">
+            <button class="filtro ativo" data-categoria="todos" onclick="mostrarCatalogo('todos')">Todos</button>
+            <button class="filtro" data-categoria="racoes" onclick="mostrarCatalogo('racoes')">Rações</button>
+            <button class="filtro" data-categoria="brinquedos" onclick="mostrarCatalogo('brinquedos')">Brinquedos</button>
+            <button class="filtro" data-categoria="acessorios" onclick="mostrarCatalogo('acessorios')">Acessórios</button>
+            <button class="filtro" data-categoria="higiene" onclick="mostrarCatalogo('higiene')">Higiene</button>
+        </div>
+
+        <div id="catalogo" class="grade-produtos"></div>
+    </section>
+
+    <br> <br>
+
+    <footer class="rodape">
+        <div>
+            <p><b>Bigodinhos</b></p>
+            <p>📧 bigodinhos@gmail.com &nbsp;|&nbsp; 📞 (54) 1234-5678 &nbsp;|&nbsp; 📍 Marau, RS</p>
+            <p>Horário: Seg a sáb, 8h às 18h</p>
+            <p>© 2026 BigodinhosCompany</p>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+</body>
+
+</html>
