@@ -103,7 +103,6 @@ function buscarProduto(id) {
 function mostrarAviso(texto) {
   let aviso = document.getElementById("aviso");
 
-  // se a página não tem o aviso, cria um
   if (aviso == null) {
     aviso = document.createElement("div");
     aviso.id = "aviso";
@@ -188,7 +187,6 @@ function alterarQuantidade(id, mudanca) {
     if (carrinho[i].id == id) {
       carrinho[i].quantidade = carrinho[i].quantidade + mudanca;
 
-      // se chegou a zero, tira o item do carrinho
       if (carrinho[i].quantidade <= 0) {
         removerDoCarrinho(id);
         return;
