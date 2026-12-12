@@ -11,7 +11,7 @@ body { font-family: system-ui, apple-system, "Segoe UI", Roboto, sans-serif; }
 
 header, .banner, .introducao, .categorias, .produtos, .rodape { padding-inline: var(--lateral); }
 
-/* Títulos */
+/*Títulos*/
 .introducao, .categorias h2, .produtos h2 {
     font-size: 1.8rem;
     font-family: 'Lato', sans-serif;
@@ -19,7 +19,7 @@ header, .banner, .introducao, .categorias, .produtos, .rodape { padding-inline: 
     color: #9f9fff;
 }
 
-/* Cabeçalho e Navegação */
+/*Cabeçalho e Navegação */
 header {
     background-color: #9f9fff;
     padding-block: 1.5rem;
@@ -49,7 +49,7 @@ header img {
     font-size: 1.15rem;
 }
 
-/* Banner, introdução e rodapé */
+/*Banner e rodapé*/
 .banner {
     background: url("../img/banner.png") center / cover no-repeat;
     padding-block: 3rem;
@@ -81,7 +81,7 @@ header img {
     font-family: 'Playfair Display', serif;
 }
 
-/* Categorias */
+/*Categorias*/
 .categorias { padding-top: 2rem; }
 
 .categorias h2 { margin-bottom: 1.2rem; }
@@ -151,7 +151,7 @@ header img {
 
 .com-icone {
     display: grid;
-    grid-template-columns: auto 1fr; /* imagem do lado do texto */
+    grid-template-columns: auto 1fr; 
     column-gap: 1rem;
     align-items: center;
 }
@@ -248,7 +248,7 @@ td {
 /*Lojinha*/
 :root {
     --roxo: #9f9fff;
-    --roxo-escuro: #6c6cd9;
+    --roxo-escuro: #8282c7;
     --cinza: #5f5d5d;
 }
 
@@ -652,4 +652,33 @@ a.botao {
     .resumo .botao { margin-bottom: 0.6rem; }
 
     .confirmacao { padding: 1.2rem; }
+
+    header { padding-block: 0.7rem; }
+
+    header nav { flex: 1; }
+
+    .links-nav {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 0.4rem;
+    }
+
+    .links-nav a {
+        display: block;
+        text-align: center;
+        padding: 0.7rem 0.2rem;
+        font-size: 0.85rem;
+        border-radius: 0.6rem;
+    }
+
+    .links-nav a:hover, .links-nav a:active {
+        background: rgba(255, 255, 255, 0.25);
+    }
+
+    .links-nav li:last-child { grid-column: span 2; }
+
+    .links-nav li:last-child a {
+        background: #fff;
+        color: var(--roxo-escuro);
+    }
 }
