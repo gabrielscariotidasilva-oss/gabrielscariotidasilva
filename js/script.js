@@ -147,14 +147,26 @@ function atualizarContador() {
   contador.textContent = quantidade;
 }
 
+
 function adicionarAoCarrinho(id, quantidade) {
   const carrinho = pegarCarrinho();
+  const LIMITE_CARRINHO = 30;
   let achou = false;
+
+  let quantidadeTotal = carrinho.reduce(
+    (total, item) => total + item.quantidade, 0
+  );
+
+  if (quantidadeTotal + quantidade > LIMITE_CARRINHO) {
+    alert("Você atingiu o limite de 30 produtos no carrinho!");
+    return;
+  }
 
   for (let i = 0; i < carrinho.length; i++) {
     if (carrinho[i].id == id) {
-      carrinho[i].quantidade = carrinho[i].quantidade + quantidade;
+      carrinho[i].quantidade += quantidade;
       achou = true;
+      break;
     }
   }
 
@@ -165,6 +177,7 @@ function adicionarAoCarrinho(id, quantidade) {
   salvarCarrinho(carrinho);
   mostrarAviso("Produto adicionado ao carrinho!");
 }
+
 
 function removerDoCarrinho(id) {
   const carrinho = pegarCarrinho();
@@ -180,12 +193,23 @@ function removerDoCarrinho(id) {
   mostrarCarrinho();
 }
 
+
 function alterarQuantidade(id, mudanca) {
   const carrinho = pegarCarrinho();
+  const LIMITE_CARRINHO = 30;
+
+  let quantidadeTotal = carrinho.reduce(
+    (total, item) => total + item.quantidade, 0
+  );
+
+  if (mudanca > 0 && quantidadeTotal + mudanca > LIMITE_CARRINHO) {
+    alert("Você atingiu o limite de 30 produtos no carrinho!");
+    return;
+  }
 
   for (let i = 0; i < carrinho.length; i++) {
     if (carrinho[i].id == id) {
-      carrinho[i].quantidade = carrinho[i].quantidade + mudanca;
+      carrinho[i].quantidade += mudanca;
 
       if (carrinho[i].quantidade <= 0) {
         removerDoCarrinho(id);
@@ -193,10 +217,10 @@ function alterarQuantidade(id, mudanca) {
       }
     }
   }
-
   salvarCarrinho(carrinho);
   mostrarCarrinho();
 }
+
 
 function limparCarrinho() {
   if (confirm("Deseja esvaziar o carrinho?")) {
@@ -237,7 +261,7 @@ function criarCard(p) {
 function mostrarCatalogo(categoria) {
   const catalogo = document.getElementById("catalogo");
   if (catalogo == null) {
-    return; // não estamos na página de produtos
+    return; 
   }
 
   let html = "";

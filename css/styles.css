@@ -59,12 +59,12 @@ header img {
 
 .banner h2 {
     font-size: 3.2rem;
-    margin: 1.2rem 0 1rem;
+    margin: 1.3rem 0 0.3rem;
 }
 
 .banner p {
     font-size: 1.3rem;
-    max-width: 23rem;
+    max-width: 22.3rem;
 }
 
 .introducao {
@@ -567,13 +567,24 @@ a.botao {
         display: flex;
         flex-wrap: wrap;
         justify-content: center;
-        gap: 1rem 1.3rem;
+        gap: 1.2rem 1.55rem;
         margin: 0;
     }
 
     .links-nav a { 
-        font-size: 0.97rem; 
+        font-size: 1rem; 
         font-weight: 700;
+    }
+
+    .links-nav li:last-child {
+        grid-column: span 2;
+}
+
+    .links-nav li:last-child a {
+        background: #fff;
+        color: var(--roxo-escuro);
+        border-radius: 1.5rem;
+        padding: 0.2rem 0.8rem;
     }
 
     .banner {
@@ -618,7 +629,7 @@ a.botao {
     .div-servicos { gap: 1.5rem; }
 
     table {
-        width: 100%;
+        width: 95%;
         margin: 0 auto;
         font-size: 0.85rem;
     }
