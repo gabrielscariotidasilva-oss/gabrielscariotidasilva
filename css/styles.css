@@ -59,7 +59,7 @@ header img {
 
 .banner h2 {
     font-size: 3.2rem;
-    margin: 1.3rem 0 0.3rem;
+    margin: 1.5rem 0 0.1rem;
 }
 
 .banner p {
@@ -567,7 +567,7 @@ a.botao {
         display: flex;
         flex-wrap: wrap;
         justify-content: center;
-        gap: 1.2rem 1.55rem;
+        gap: 1.2rem 1rem;
         margin: 0;
     }
 
