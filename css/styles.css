@@ -30,7 +30,7 @@ header img {
     width: 4.3rem;
     border-radius: 50%;
     background: #fff;
-    padding: 0.5rem;
+    padding: 0.4rem;
 }
 
 .navegacao { display: flex; }
@@ -248,7 +248,7 @@ td {
 /*Lojinha*/
 :root {
     --roxo: #9f9fff;
-    --roxo-escuro: #8282c7;
+    --roxo-escuro: #8888c5;
     --cinza: #5f5d5d;
 }
 
@@ -540,36 +540,40 @@ a.botao {
 
 .aviso.visivel { opacity: 1; }
 
+
 /* Formatação para o Celular */
 @media (max-width: 768px) {
+
     img {
         max-width: 100%;
         height: auto;
     }
 
-    header {
-        display: flex;
-        align-items: center;
-        gap: 1rem;
-        padding-block: 1rem;
-    }
+    header { padding-block: 0.7rem; }
 
     header img {
         width: 3.5rem;
-        padding: 0.4rem;
-        flex-shrink: 0;
+        padding: 0.3rem;
     }
 
     .navegacao {
-        flex: 1;
+        display: flex;
+        flex-direction: column;
         align-items: center;
         gap: 1rem;
     }
 
     .links-nav {
+        display: flex;
         flex-wrap: wrap;
-        gap: 0.5rem 1rem;
+        justify-content: center;
+        gap: 1rem 1.3rem;
         margin: 0;
+    }
+
+    .links-nav a { 
+        font-size: 0.97rem; 
+        font-weight: 700;
     }
 
     .banner {
@@ -593,16 +597,15 @@ a.botao {
         margin: 0 0 1rem;
     }
 
-    .grade-categorias {
-        grid-template-columns: repeat(2, 1fr);
-    }
+    .grade-categorias { grid-template-columns: repeat(2, 1fr); }
 
     .produtos { font-size: 1.1rem; }
 
-    .produtos h2 {
-        font-size: 1.4rem;
-        margin: 1.5rem 0 1rem;
-    }
+    .produtos h2, .loja h2 { font-size: 1.4rem; }
+
+    .produtos h2 { margin: 1.5rem 0 1rem; }
+
+    .loja h2 { text-align: center; }
 
     .produtos article, .div-servicos p, .div-loja img { max-width: 100%; }
 
@@ -626,14 +629,10 @@ a.botao {
 
     .formulario { padding: 1rem; }
 
-    .formulario :is(input:not([type="radio"], [type="checkbox"]), select, textarea), .form-group select { padding: 0.8rem; }
+    .formulario :is(input:not([type="radio"], [type="checkbox"]), select, textarea), 
+    .form-group select { padding: 0.8rem; }
 
     .botao { width: 100%; }
-
-    .loja h2 {
-        font-size: 1.4rem;
-        text-align: center;
-    }
 
     .filtros { justify-content: center; }
 
@@ -643,7 +642,7 @@ a.botao {
 
     .item-carrinho { grid-template-columns: 6rem 1fr; }
 
-    .item-quantidade,.item-carrinho .botao { grid-column: 1 / -1; }
+    .item-quantidade, .item-carrinho .botao { grid-column: 1 / -1; }
 
     .item-quantidade { justify-content: center; }
 
@@ -652,33 +651,4 @@ a.botao {
     .resumo .botao { margin-bottom: 0.6rem; }
 
     .confirmacao { padding: 1.2rem; }
-
-    header { padding-block: 0.7rem; }
-
-    header nav { flex: 1; }
-
-    .links-nav {
-        display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        gap: 0.4rem;
-    }
-
-    .links-nav a {
-        display: block;
-        text-align: center;
-        padding: 0.7rem 0.2rem;
-        font-size: 0.85rem;
-        border-radius: 0.6rem;
-    }
-
-    .links-nav a:hover, .links-nav a:active {
-        background: rgba(255, 255, 255, 0.25);
-    }
-
-    .links-nav li:last-child { grid-column: span 2; }
-
-    .links-nav li:last-child a {
-        background: #fff;
-        color: var(--roxo-escuro);
-    }
 }
