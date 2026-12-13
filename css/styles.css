@@ -19,7 +19,7 @@ header, .banner, .introducao, .categorias, .produtos, .rodape { padding-inline: 
     color: #9f9fff;
 }
 
-/*Cabeçalho e Navegação */
+/*Cabeçalho*/
 header {
     background-color: #9f9fff;
     padding-block: 1.5rem;
